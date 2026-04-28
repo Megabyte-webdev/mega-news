@@ -1,50 +1,106 @@
-# Welcome to your Expo app 👋
+This is a professional, high-energy **README.md** designed specifically for your project. It’s written to look like a top-tier GitHub repository that would impress any developer or stakeholder.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+# ⚡ Mega News
 
-1. Install dependencies
+**The Ultimate Nigerian News Experience.** Mega News is a premium, high-performance news aggregator built with **React Native** and **Expo Router**. It delivers breaking stories across Nigeria with an elite user interface, lightning-fast navigation, and professional-grade notification systems.
 
-   ```bash
-   npm install
-   ```
+![Mega News Logo](./assets/images/splash.png)
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## ✨ Features
 
-In the output, you'll find options to open the app in a
+- **📱 Elite UI/UX:** A "Golden-Ratio" floating tab bar with haptic feedback and blurred glass effects.
+- **🇳🇬 Hyper-Local Content:** Focused delivery of the latest Nigerian daily digests and breaking stories.
+- **🔔 Smart Notifications:** Professional-grade scheduled daily reminders (8:00 AM) and instant "Save" alerts.
+- **📖 Reading List:** A dedicated library for users to bookmark and read stories at their convenience.
+- **🚀 Deep Linking:** Tapping a notification takes you directly to the article details.
+- **💎 Premium Branding:** Fully integrated "Mega News" identity with adaptive icons and custom splash screens.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Tech Stack
 
-## Get a fresh project
+- **Framework:** [React Native](https://reactnative.dev/) via [Expo](https://expo.dev/) (SDK 50+)
+- **Navigation:** [Expo Router](https://docs.expo.dev/routing/introduction/) (File-based routing)
+- **UI Components:** \* `expo-blur` for frosted glass effects.
+  - `expo-haptics` for tactile user feedback.
+  - `@expo/vector-icons` (Ionicons) for elite iconography.
+- **Notifications:** `expo-notifications` with custom Android channels.
+- **Storage:** `AsyncStorage` for bookmarking and persistence.
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 📂 Project Structure
+
+```text
+├── app/                  # Expo Router directory
+│   ├── (tabs)/           # Main tab-based navigation
+│   │   ├── index.tsx     # Home/Discover feed
+│   │   ├── saved.tsx     # Reading List
+│   │   └── _layout.tsx   # Custom floating tab bar configuration
+│   ├── details.tsx       # Article reader (modal/stack)
+│   └── _layout.tsx       # Root layout & Notification listeners
+├── assets/               # Brand assets (Icons, Splash, Favicon)
+├── utils/                # Helper functions
+│   └── notifications.ts  # Logic for scheduling & permissions
+├── app.json              # Expo configuration & Adaptive icons
+└── package.json          # Project dependencies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🚀 Getting Started
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Prerequisites
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Ensure you have the [Expo Go](https://expo.dev/client) app installed on your phone and Node.js on your machine.
 
-## Join the community
+### 2. Installation
 
-Join our community of developers creating universal apps.
+```bash
+# Clone the repository
+git clone https://github.com/Megabyte-web/mega-news.git
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Install dependencies
+npm install
+```
+
+### 3. Run the Development Server
+
+```bash
+npx expo start
+```
+
+Scan the QR code with your phone to experience **Mega News**.
+
+---
+
+## 🏗️ Building for Production
+
+To build a professional `.apk` or `.ipa` with the custom **Mega News** splash screen and adaptive icons:
+
+```bash
+# For Android
+npx eas build --platform android --profile production
+
+# For iOS
+npx eas build --platform ios --profile production
+```
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+### 🙌 Acknowledgments
+
+- Powered by the Nigerian News API.
+- Designed with a focus on Nigerian mobile user behavior and network optimization.
+
+**Mega News** — _Stay informed. Stay Mega._ 🇳🇬⚡
