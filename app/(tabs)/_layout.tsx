@@ -1,5 +1,4 @@
 import { Ionicons } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { Tabs } from "expo-router";
 import {
@@ -13,19 +12,22 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 function CustomTabBar({ state, navigation }: any) {
+  const insets = useSafeAreaInsets();
   // Only show these tabs
   const visibleRoutes = state.routes.filter(
     (route: any) => route.name === "index" || route.name === "saved",
   );
 
   return (
-    <View style={styles.wrapper}>
-      {Platform.OS === "ios" && (
-        <BlurView intensity={90} tint="light" style={StyleSheet.absoluteFill} />
-      )}
-
+    <View
+      style={[
+        styles.wrapper,
+        { bottom: insets.bottom > 0 ? insets.bottom : 16 },
+      ]}
+    >
       <View style={styles.container}>
         {visibleRoutes.map((route: any) => {
           const routeIndex = state.routes.findIndex(
@@ -96,8 +98,6 @@ export default function TabLayout() {
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="saved" />
-      {/* Hidden route */}
-      <Tabs.Screen name="details" options={{ href: null }} />
     </Tabs>
   );
 }

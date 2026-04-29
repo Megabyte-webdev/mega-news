@@ -2,19 +2,17 @@ import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
 // Configure how notifications behave when the app is foregrounded
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
+export const setupNotificationHandler = () => {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
+      shouldSetBadge: true,
+    }),
+  });
+};
 
-/**
- * Request notification permissions and setup Android channels
- */
 export const requestPermissions = async (): Promise<boolean> => {
   const { status } = await Notifications.requestPermissionsAsync();
 
@@ -60,7 +58,7 @@ export const sendInstantSaveAlert = async (
 ) => {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: "Story Bookmarked 📖",
+      title: "Saved to MegaNews 📖",
       body: `Successfully saved: ${articleTitle.substring(0, 40)}...`,
       data: { url }, // This URL is used by the listener to deep-link
     },

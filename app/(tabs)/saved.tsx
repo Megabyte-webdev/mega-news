@@ -11,9 +11,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { onShare } from "../utils/functions";
 
 export default function SavedScreen() {
-  const [saved, setSaved] = useState([]);
+  const [saved, setSaved] = useState<any[]>([]);
   const router = useRouter();
 
   useFocusEffect(
@@ -36,7 +37,8 @@ export default function SavedScreen() {
 
   const renderSavedItem = ({ item }: { item: any }) => (
     <TouchableOpacity
-      style={styles.itemRow}
+      activeOpacity={0.8}
+      style={styles.card}
       onPress={() =>
         router.push({
           pathname: "/details",
@@ -44,95 +46,179 @@ export default function SavedScreen() {
         })
       }
     >
+      {/* Thumbnail */}
       <Image source={{ uri: item.image }} style={styles.thumbnail} />
 
-      {/* FIXED: Changed <div> to <View> */}
-      <View style={styles.textContainer}>
-        <Text style={styles.sourceText}>{item.source.name}</Text>
-        <Text style={styles.itemTitle} numberOfLines={2}>
+      {/* Content */}
+      <View style={styles.content}>
+        <Text style={styles.source}>{item.source?.name}</Text>
+
+        <Text style={styles.title} numberOfLines={2}>
           {item.title}
         </Text>
-        <Text style={styles.dateText}>
+
+        <Text style={styles.date}>
           {new Date(item.publishedAt).toLocaleDateString()}
         </Text>
       </View>
 
-      <TouchableOpacity
-        onPress={() => removeSaved(item.url)}
-        style={styles.removeBtn}
-      >
-        <Ionicons name="trash-outline" size={20} color="#FF3B30" />
-      </TouchableOpacity>
+      {/* Actions */}
+      <View style={styles.actions}>
+        <TouchableOpacity
+          onPress={() => onShare(item)}
+          hitSlop={10}
+          style={styles.actionBtn}
+        >
+          <Ionicons name="paper-plane-outline" size={20} color="#636366" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => removeSaved(item.url)}
+          hitSlop={10}
+          style={styles.actionBtn}
+        >
+          <Ionicons name="trash-outline" size={20} color="#FF3B30" />
+        </TouchableOpacity>
+      </View>
     </TouchableOpacity>
   );
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Saved Articles</Text>
-        <Text style={styles.count}>{saved.length} items</Text>
+        <Text style={styles.headerTitle}>Saved</Text>
+        <Text style={styles.count}>{saved.length} articles</Text>
       </View>
 
+      {/* Empty state */}
       {saved.length === 0 ? (
-        <View style={styles.emptyContainer}>
+        <View style={styles.empty}>
           <Ionicons name="bookmark-outline" size={80} color="#D1D1D6" />
-          <Text style={styles.emptyText}>Your reading list is empty</Text>
+          <Text style={styles.emptyText}>No saved articles yet</Text>
         </View>
       ) : (
         <FlatList
           data={saved}
           keyExtractor={(item) => item.url}
           renderItem={renderSavedItem}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
         />
       )}
     </SafeAreaView>
   );
 }
 
+/* ================= STYLES ================= */
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
-  header: { padding: 20, borderBottomWidth: 1, borderBottomColor: "#F2F2F7" },
-  headerTitle: { fontSize: 28, fontWeight: "800", color: "#1C1C1E" },
-  count: { color: "gray", fontSize: 14, marginTop: 4 },
-  listContent: { padding: 16 },
-  itemRow: {
-    flexDirection: "row",
-    marginBottom: 20,
-    alignItems: "center",
-    backgroundColor: "#fff",
+  container: {
+    flex: 1,
+    backgroundColor: "#F9F9FB",
+    paddingVertical: 20,
   },
-  thumbnail: {
-    width: 100,
-    height: 70,
-    borderRadius: 8,
-    backgroundColor: "#F2F2F7",
+
+  header: {
+    paddingHorizontal: 18,
+    paddingTop: 16,
+    paddingBottom: 10,
   },
-  textContainer: { flex: 1, marginLeft: 12, marginRight: 8 },
-  sourceText: {
-    fontSize: 10,
-    fontWeight: "bold",
-    color: "#007AFF",
-    textTransform: "uppercase",
-  },
-  itemTitle: {
-    fontSize: 15,
-    fontWeight: "600",
-    marginTop: 2,
+
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: "800",
     color: "#1C1C1E",
   },
-  dateText: { fontSize: 12, color: "#8E8E93", marginTop: 4 },
-  removeBtn: { padding: 8 },
-  emptyContainer: {
+
+  count: {
+    fontSize: 13,
+    color: "#8E8E93",
+    marginTop: 4,
+  },
+
+  list: {
+    padding: 16,
+  },
+
+  /* CARD */
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+
+    backgroundColor: "#fff",
+    borderRadius: 16,
+
+    padding: 12,
+    marginBottom: 14,
+
+    shadowColor: "#000",
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 2,
+  },
+
+  thumbnail: {
+    width: 88,
+    height: 74,
+    borderRadius: 12,
+    backgroundColor: "#F2F2F7",
+  },
+
+  content: {
+    flex: 1,
+    marginLeft: 12,
+    marginRight: 10,
+  },
+
+  source: {
+    fontSize: 10,
+    fontWeight: "600",
+    color: "#007AFF",
+    letterSpacing: 0.5,
+    textTransform: "uppercase",
+  },
+
+  title: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1C1C1E",
+    marginTop: 4,
+    lineHeight: 20,
+  },
+
+  date: {
+    fontSize: 12,
+    color: "#8E8E93",
+    marginTop: 6,
+  },
+
+  /* ACTIONS */
+  actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+
+  actionBtn: {
+    padding: 8,
+    borderRadius: 10,
+    backgroundColor: "#F2F2F7",
+  },
+
+  /* EMPTY */
+  empty: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingBottom: 100,
+    paddingBottom: 80,
   },
+
   emptyText: {
-    marginTop: 16,
+    marginTop: 12,
+    fontSize: 15,
     color: "#8E8E93",
-    fontSize: 16,
     fontWeight: "500",
   },
 });
